@@ -1,34 +1,27 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import {Routes,Route} from 'react-router'
+import Welcome from './pages/Welcome'
+import Reports from './pages/Reports'
+import CropForm from './pages/forms/Crops'
+import LivestockForm from './pages/forms/Livestock'
+import SupplierForm from './pages/forms/Suppliers'
+import InventoryForm from './pages/forms/Inventory'
+import EquipmentForm from './pages/forms/Equipment'
+import SalesForm from './pages/forms/Sales'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <Routes>
+      <Route path="/" element={<Welcome/>}  />
+      <Route path="/reports" element={<Reports/>}  />
+      <Route path="/forms/crops" element={<CropForm/>}  />
+      <Route path="/forms/livestock" element={<LivestockForm/>}  />
+      <Route path="/forms/suppliers" element={<SupplierForm/>}  />
+      <Route path="/forms/inventory" element={<InventoryForm/>}  />
+      <Route path="/forms/equipment" element={<EquipmentForm/>}  />
+      <Route path="/forms/sales" element={<SalesForm/>}  />
+    </Routes>
   )
 }
 
