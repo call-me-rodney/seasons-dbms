@@ -1,0 +1,82 @@
+## API ENDPOINTS
+### crops/create
+**Request - POST**
+```json
+{
+    "cropName":"string",
+    "plantingDate":"date field",
+    "expectedHarvestDate":"date field",
+    "status":"growing/harvested/quarantined",
+    "actualHarvestDate":"date field",
+    "yieldQuantity":"decimal field",
+    "yieldUnit":"string",
+    "is_infected":"boolean",
+    "infestation":"string"
+}
+```
+
+### livestock/create
+**Request - POST**
+```json
+{
+    "animalType":"string",
+    "breed":"string",
+    "birthdate":"date field",
+    "status":"healthy/sick/quarantined/sold",
+    "is_healthy":"boolean",
+    "affliction":"string"
+}
+```
+
+### supplier/create
+**Request - POST**
+```json
+{
+    "supplierName":"string",
+    "phoneContact":"string",
+    "emailContact":"email field",
+    "address":"string",
+    "specialty":"string"
+}
+```
+
+### equipment/create
+**request - POST**
+```json
+{
+    "equipmentName":"string",
+    "serialNumber":"string",
+    "purchaseDate":"date field",
+    "purchasePrice":"decimal field",
+    "status":"healthy/sick/quarantined/sold",
+    "supplier":"int foreign key"
+}
+```
+
+### inventory/create
+**Request - POST**
+```json
+{
+    "itemName":"string",
+    "itemType":"crop_produce/livestock_produce",
+    "quantity":"date field",
+    "units":"string",
+    "pricePerUnit":"decimal field",
+    "expiryDate":"date field",
+    "cropid":"int foreign key",
+    "livestockid":"int foreign key"
+}
+```
+
+### sales/create
+**Request - POST**
+```json
+{
+    "item":"string",
+    "quantitySold":"date field",
+    "saleDate":"date field",
+    "totalPrice":"decimal field",
+    "payementMethod":"string"
+}
+```
+
