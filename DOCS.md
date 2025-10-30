@@ -9,8 +9,8 @@
     "status":"growing/harvested/quarantined",
     "actualHarvestDate":"date field",
     "yieldQuantity":"decimal field",
-    "yieldUnit":"string",
-    "is_infected":"boolean",
+    "yieldUnits":"string",
+    "is_infested":"boolean",
     "infestation":"string"
 }
 ```
