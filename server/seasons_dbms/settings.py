@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'seasons_server',
     'rest_framework',
 ]
 
@@ -77,9 +78,9 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'seasons_db',
-        'USERNAME': 'root',
-        'PASSWORD': 'password123',
-        'HOSTNAME': '127.0.0.1',
+        'USER': 'root',
+        'PASSWORD': 'Test@12345',
+        'HOST': 'localhost',
         'PORT': '3306',
     }
 }
