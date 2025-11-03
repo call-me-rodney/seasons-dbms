@@ -1,9 +1,11 @@
-
+import { Link } from "react-router"
 
 const Reports = () => {
 
   return (
     <>
+      <Link to="/"><button>Back</button></Link>
+      
       <h1>Reports</h1>
       <p>Use shadcn/ui components here, i.e.</p>
 

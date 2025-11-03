@@ -21,7 +21,7 @@
 {
     "animalType":"string",
     "breed":"string",
-    "birthdate":"date field",
+    "birthDate":"date field",
     "status":"healthy/sick/quarantined/sold",
     "is_healthy":"boolean",
     "affliction":"string"
@@ -59,7 +59,7 @@
 {
     "itemName":"string",
     "itemType":"crop_produce/livestock_produce",
-    "quantity":"date field",
+    "quantity":"decimal field",
     "units":"string",
     "pricePerUnit":"decimal field",
     "expiryDate":"date field",
@@ -73,10 +73,12 @@
 ```json
 {
     "item":"string",
-    "quantitySold":"date field",
+    "quantitySold":"decimal",
     "saleDate":"date field",
     "totalPrice":"decimal field",
     "payementMethod":"string"
 }
 ```
 
+## TODOS
+- axios success console logs 

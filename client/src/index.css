@@ -5,7 +5,7 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-image: linear-gradient( 111.4deg,  rgba(238,113,113,1) 1%, rgba(246,215,148,1) 58% );;
+  background-color: #030637;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -65,4 +65,11 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  text-align: left;
 }

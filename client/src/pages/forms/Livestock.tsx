@@ -34,7 +34,7 @@ const Livestock = () => {
         affliction: payload.affliction || null,
       }
 
-      const response = await axios.post('/api/livestock/create/', body)
+      const response = await axios.post('http://localhost:8000/api/livestock/create/', body)
       if (response.status >= 200 && response.status < 300) {
         setResponseMessage('Livestock submitted successfully!')
       } else {
@@ -42,6 +42,7 @@ const Livestock = () => {
         console.error('Response:', response)
       }
     } catch (error) {
+      setResponseMessage('Failed to submit livestock.')
       console.error('Error submitting livestock:', error)
     }
   }

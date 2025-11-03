@@ -31,7 +31,7 @@ const Sales = () => {
         payementMethod: payload.payementMethod,
       }
 
-      const response = await axios.post('/api/sales/create/', body)
+      const response = await axios.post('http://localhost:8000/api/sales/create/', body)
       if (response.status >= 200 && response.status < 300) {
         setResponseMessage('Sale recorded successfully!')
       } else {
@@ -39,6 +39,7 @@ const Sales = () => {
         console.error('Response:', response)
       }
     } catch (error) {
+      setResponseMessage('Failed to record sale.')
       console.error('Error recording sale:', error)
     }
   }

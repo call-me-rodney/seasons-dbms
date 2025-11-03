@@ -45,7 +45,7 @@ const Crops = () => {
         infestation: payload.infestation || null,
       }
 
-      const response = await axios.post('/api/crops/create/', body)
+      const response = await axios.post('http://localhost:8000/api/crops/create/', body)
 
       if (response.status >= 200 && response.status < 300) {
         setResponseMessage('Crop data submitted successfully!')
@@ -54,6 +54,7 @@ const Crops = () => {
         console.error('Response:', response)
       }
     } catch (error) {
+      setResponseMessage('Failed to submit crop data.')
       console.error('Error submitting crop data:', error)
     }
   }

@@ -40,7 +40,7 @@ const Inventory = () => {
         livestockid: payload.livestockid,
       }
 
-      const response = await axios.post('/api/inventory/create/', body)
+      const response = await axios.post('http://localhost:8000/api/inventory/create/', body)
       if (response.status >= 200 && response.status < 300) {
         setResponseMessage('Inventory item submitted successfully!')
       } else {
@@ -48,6 +48,7 @@ const Inventory = () => {
         console.error('Response:', response)
       }
     } catch (error) {
+      setResponseMessage('Failed to submit inventory item.')
       console.error('Error submitting inventory item:', error)
     }
   }

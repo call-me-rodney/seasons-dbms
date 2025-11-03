@@ -31,7 +31,7 @@ const Suppliers = () => {
         specialty: payload.specialty,
       }
 
-      const response = await axios.post('/api/supplier/create/', body)
+      const response = await axios.post('http://localhost:8000/api/supplier/create/', body)
       if (response.status >= 200 && response.status < 300) {
         setResponseMessage('Supplier submitted successfully!')
       } else {
@@ -39,6 +39,7 @@ const Suppliers = () => {
         console.error('Response:', response)
       }
     } catch (error) {
+      setResponseMessage('Failed to submit supplier.')
       console.error('Error submitting supplier:', error)
     }
   }
