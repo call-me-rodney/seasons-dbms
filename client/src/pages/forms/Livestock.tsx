@@ -73,7 +73,7 @@ const Livestock = () => {
         <input type="date" value={payload.birthDate.toISOString().slice(0, 10)} onChange={(e) => setPayload({ ...payload, birthDate: new Date(e.target.value) })} required />
 
         <label>Status</label>
-        <select value={payload.status} onChange={(e) => setPayload({ ...payload, status: e.target.value as LivestockPayload['status'] })}>
+        <select className='inputField' value={payload.status} onChange={(e) => setPayload({ ...payload, status: e.target.value as LivestockPayload['status'] })}>
           <option value="healthy">Healthy</option>
           <option value="sick">Sick</option>
           <option value="quarantined">Quarantined</option>

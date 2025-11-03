@@ -98,7 +98,7 @@ const Equipment = () => {
         />
 
         <label htmlFor="status">Status</label>
-        <select value={payload.status} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPayload({ ...payload, status: e.target.value as EquipmentPayload['status'] })}>
+        <select className='inputField' value={payload.status} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPayload({ ...payload, status: e.target.value as EquipmentPayload['status'] })}>
           <option value="operational">Operational</option>
           <option value="under_maintenance">Under Maintenance</option>
           <option value="out_of_service">Out of Service</option>

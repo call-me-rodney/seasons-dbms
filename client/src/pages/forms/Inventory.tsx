@@ -70,12 +70,12 @@ const Inventory = () => {
       <hr />
 
       <form onSubmit={handleSubmit}>
-        
+
         <label>Item Name</label>
         <input type="text" value={payload.itemName} onChange={(e) => setPayload({ ...payload, itemName: e.target.value })} required />
 
         <label>Item Type</label>
-        <select value={payload.itemType} onChange={(e) => setPayload({ ...payload, itemType: e.target.value as InventoryPayload['itemType'] })}>
+        <select className='inputField' value={payload.itemType} onChange={(e) => setPayload({ ...payload, itemType: e.target.value as InventoryPayload['itemType'] })}>
           <option value="crop_produce">Crop Produce</option>
           <option value="livestock_produce">Livestock Produce</option>
         </select>

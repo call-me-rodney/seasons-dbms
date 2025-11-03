@@ -58,7 +58,7 @@ const Suppliers = () => {
       <hr />
 
       <form onSubmit={handleSubmit}>
-        
+
         <label>Supplier Name</label>
         <input type="text" value={payload.supplierName} onChange={(e) => setPayload({ ...payload, supplierName: e.target.value })} required />
 

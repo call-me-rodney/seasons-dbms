@@ -108,7 +108,7 @@ const Crops = () => {
         />
 
         <label htmlFor="status">Status</label>
-        <select value={payload.status} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPayload({ ...payload, status: e.target.value as CropPayload['status'] })}>
+        <select className='inputField' value={payload.status} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPayload({ ...payload, status: e.target.value as CropPayload['status'] })}>
           <option value="growing">Growing</option>
           <option value="harvested">Harvested</option>
           <option value="quarantined">Quarantined</option>
@@ -136,7 +136,7 @@ const Crops = () => {
         />
 
         <label htmlFor="yield-units">Yield Units</label>
-        <select value={payload.yieldUnits} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPayload({ ...payload, yieldUnits: e.target.value })}>
+        <select className='inputField' value={payload.yieldUnits} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPayload({ ...payload, yieldUnits: e.target.value })}>
           <option value="grams">Grams</option>
           <option value="tonnes">Tonnes</option>
           <option value="bundle">Bundle</option>
