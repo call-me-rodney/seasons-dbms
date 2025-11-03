@@ -82,3 +82,4 @@
 
 ## TODOS
 - axios success console logs 
+- toast notifications for form success or errors such that form state is wiped clean upon submission

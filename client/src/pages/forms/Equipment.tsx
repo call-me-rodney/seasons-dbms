@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { toast } from 'react-toastify'
 
 interface EquipmentPayload {
   equipmentName: string
@@ -20,7 +21,6 @@ const Equipment = () => {
     status: 'operational',
     supplier: 0,
   })
-  const [responseMessage, setResponseMessage] = useState<string>('')
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -37,13 +37,22 @@ const Equipment = () => {
       const response = await axios.post('http://localhost:8000/api/equipment/create/', body)
 
       if (response.status >= 200 && response.status < 300) {
-        setResponseMessage('Equipment submitted successfully!')
+        toast.success('Equipment submitted successfully!')
+        // Reset form
+        setPayload({
+          equipmentName: '',
+          serialNumber: '',
+          purchaseDate: new Date(),
+          purchasePrice: 0,
+          status: 'operational',
+          supplier: 0,
+        })
       } else {
-        setResponseMessage('Failed to submit equipment.')
+        toast.error('Failed to submit equipment.')
         console.error('Response:', response)
       }
     } catch (error) {
-      setResponseMessage('Failed to submit equipment.')
+      toast.error('Failed to submit equipment.')
       console.error('Error submitting equipment:', error)
     }
   }
@@ -54,7 +63,6 @@ const Equipment = () => {
       <hr />
 
       <form onSubmit={handleSubmit}>
-        {responseMessage && <p>{responseMessage}</p>}
 
         <label htmlFor="equipment-name">Equipment Name</label>
         <input

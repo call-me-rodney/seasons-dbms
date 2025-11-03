@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { toast } from 'react-toastify'
 
 interface LivestockPayload {
   animalType: string
@@ -20,7 +21,6 @@ const Livestock = () => {
     is_healthy: true,
     affliction: '',
   })
-  const [responseMessage, setResponseMessage] = useState<string>('')
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -36,13 +36,22 @@ const Livestock = () => {
 
       const response = await axios.post('http://localhost:8000/api/livestock/create/', body)
       if (response.status >= 200 && response.status < 300) {
-        setResponseMessage('Livestock submitted successfully!')
+        toast.success('Livestock submitted successfully!')
+        // Reset form
+        setPayload({
+          animalType: '',
+          breed: '',
+          birthDate: new Date(),
+          status: 'healthy',
+          is_healthy: true,
+          affliction: '',
+        })
       } else {
-        setResponseMessage('Failed to submit livestock.')
+        toast.error('Failed to submit livestock.')
         console.error('Response:', response)
       }
     } catch (error) {
-      setResponseMessage('Failed to submit livestock.')
+      toast.error('Failed to submit livestock.')
       console.error('Error submitting livestock:', error)
     }
   }
@@ -53,7 +62,6 @@ const Livestock = () => {
       <hr />
 
       <form onSubmit={handleSubmit}>
-        {responseMessage && <p>{responseMessage}</p>}
 
         <label>Animal Type</label>
         <input type="text" value={payload.animalType} onChange={(e) => setPayload({ ...payload, animalType: e.target.value })} required />

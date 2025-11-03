@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { toast } from 'react-toastify'
 
 interface CropPayload {
   cropName: string
@@ -26,13 +27,11 @@ const Crops = () => {
     is_infested: false,
     infestation: ''
   })
-  const [responseMessage, setResponseMessage] = useState<string>('')
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     try {
-      // serialize dates and align client keys with backend model
       const body = {
         cropName: payload.cropName,
         plantingDate: payload.plantingDate.toISOString().slice(0, 10),
@@ -48,13 +47,25 @@ const Crops = () => {
       const response = await axios.post('http://localhost:8000/api/crops/create/', body)
 
       if (response.status >= 200 && response.status < 300) {
-        setResponseMessage('Crop data submitted successfully!')
+        toast.success('Crop data submitted successfully!')
+        // Reset form
+        setPayload({
+          cropName: '',
+          plantingDate: new Date(),
+          expectedHarvestDate: new Date(),
+          status: 'growing',
+          actualHarvestDate: new Date(),
+          yieldQuantity: 0,
+          yieldUnits: '',
+          is_infested: false,
+          infestation: ''
+        })
       } else {
-        setResponseMessage('Failed to submit crop data.')
+        toast.error('Failed to submit crop data.')
         console.error('Response:', response)
       }
     } catch (error) {
-      setResponseMessage('Failed to submit crop data.')
+      toast.error('Failed to submit crop data.')
       console.error('Error submitting crop data:', error)
     }
   }
@@ -65,8 +76,7 @@ const Crops = () => {
       <hr/>
 
       <form onSubmit={handleSubmit}>
-        {responseMessage && <p>{responseMessage}</p>}
-
+  
         <label htmlFor="crop-name">Crop</label>
         <input 
           type='text'

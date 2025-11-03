@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { toast } from 'react-toastify'
 
 interface InventoryPayload {
   itemName: string
@@ -24,7 +25,6 @@ const Inventory = () => {
     cropid: null,
     livestockid: null,
   })
-  const [responseMessage, setResponseMessage] = useState<string>('')
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -42,13 +42,24 @@ const Inventory = () => {
 
       const response = await axios.post('http://localhost:8000/api/inventory/create/', body)
       if (response.status >= 200 && response.status < 300) {
-        setResponseMessage('Inventory item submitted successfully!')
+        toast.success('Inventory item submitted successfully!')
+        // Reset form
+        setPayload({
+          itemName: '',
+          itemType: 'crop_produce',
+          quantity: 0,
+          units: '',
+          pricePerUnit: 0,
+          expiryDate: new Date(),
+          cropid: null,
+          livestockid: null,
+        })
       } else {
-        setResponseMessage('Failed to submit inventory item.')
+        toast.error('Failed to submit inventory item.')
         console.error('Response:', response)
       }
     } catch (error) {
-      setResponseMessage('Failed to submit inventory item.')
+      toast.error('Failed to submit inventory item.')
       console.error('Error submitting inventory item:', error)
     }
   }
@@ -59,8 +70,7 @@ const Inventory = () => {
       <hr />
 
       <form onSubmit={handleSubmit}>
-        {responseMessage && <p>{responseMessage}</p>}
-
+        
         <label>Item Name</label>
         <input type="text" value={payload.itemName} onChange={(e) => setPayload({ ...payload, itemName: e.target.value })} required />
 

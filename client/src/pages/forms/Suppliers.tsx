@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { toast } from 'react-toastify'
 
 interface SupplierPayload {
   supplierName: string
@@ -18,7 +19,6 @@ const Suppliers = () => {
     address: '',
     specialty: '',
   })
-  const [responseMessage, setResponseMessage] = useState<string>('')
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -33,13 +33,21 @@ const Suppliers = () => {
 
       const response = await axios.post('http://localhost:8000/api/supplier/create/', body)
       if (response.status >= 200 && response.status < 300) {
-        setResponseMessage('Supplier submitted successfully!')
+        toast.success('Supplier submitted successfully!')
+        // Reset form
+        setPayload({
+          supplierName: '',
+          phoneContact: '',
+          emailContact: '',
+          address: '',
+          specialty: '',
+        })
       } else {
-        setResponseMessage('Failed to submit supplier.')
+        toast.error('Failed to submit supplier.')
         console.error('Response:', response)
       }
     } catch (error) {
-      setResponseMessage('Failed to submit supplier.')
+      toast.error('Failed to submit supplier.')
       console.error('Error submitting supplier:', error)
     }
   }
@@ -50,8 +58,7 @@ const Suppliers = () => {
       <hr />
 
       <form onSubmit={handleSubmit}>
-        {responseMessage && <p>{responseMessage}</p>}
-
+        
         <label>Supplier Name</label>
         <input type="text" value={payload.supplierName} onChange={(e) => setPayload({ ...payload, supplierName: e.target.value })} required />
 

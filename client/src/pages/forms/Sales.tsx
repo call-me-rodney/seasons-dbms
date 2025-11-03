@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { toast } from 'react-toastify'
 
 interface SalesPayload {
   item: number
@@ -18,7 +19,6 @@ const Sales = () => {
     totalPrice: 0,
     payementMethod: '',
   })
-  const [responseMessage, setResponseMessage] = useState<string>('')
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -33,13 +33,21 @@ const Sales = () => {
 
       const response = await axios.post('http://localhost:8000/api/sales/create/', body)
       if (response.status >= 200 && response.status < 300) {
-        setResponseMessage('Sale recorded successfully!')
+        toast.success('Sale recorded successfully!')
+        // Reset form
+        setPayload({
+          item: 0,
+          quantitySold: 0,
+          saleDate: new Date(),
+          totalPrice: 0,
+          payementMethod: '',
+        })
       } else {
-        setResponseMessage('Failed to record sale.')
+        toast.error('Failed to record sale.')
         console.error('Response:', response)
       }
     } catch (error) {
-      setResponseMessage('Failed to record sale.')
+      toast.error('Failed to record sale.')
       console.error('Error recording sale:', error)
     }
   }
@@ -50,8 +58,7 @@ const Sales = () => {
       <hr />
 
       <form onSubmit={handleSubmit}>
-        {responseMessage && <p>{responseMessage}</p>}
-
+        
         <label>Item (Inventory ID)</label>
         <input type="number" value={payload.item} onChange={(e) => setPayload({ ...payload, item: Number(e.target.value) })} required />
 
