@@ -3,10 +3,10 @@ import {NavLink,Link} from 'react-router'
 const Welcome = () => {
   return (
     <>
-      <div>
+      <div className='top-navbar'>
         <nav>
-          <NavLink to="/"><b>Forms</b></NavLink>
-          <NavLink to="/reports"><b>Reports</b></NavLink>
+          <NavLink to="/" className={({ isActive }) => (isActive ? 'active' : '')} ><b>Forms</b></NavLink>
+          <NavLink to="/reports" className={({ isActive }) => (isActive ? 'active' : '')} ><b>Reports</b></NavLink>
         </nav>
       </div>
       <div className="header">

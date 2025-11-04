@@ -92,3 +92,37 @@ input {
   background-color: #121212;
   color: inherit;
 }
+
+/* Top navbar pill-style */
+.top-navbar {
+  display: flex;
+  justify-content: center; /* center the nav */
+  padding: 1.25rem 0;
+}
+.top-navbar nav {
+  display: inline-flex;
+  gap: 0.5rem;
+  background: #8f8888; /* outer pill background */
+  padding: 6px;
+  border-radius: 999px;
+  align-items: center;
+}
+.top-navbar nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.2rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 600;
+}
+/* Active tab: white inner pill with dark text */
+.top-navbar nav a.active {
+  background: #ffffff;
+  color: #111111;
+}
+/* Slight hover for inactive tabs */
+.top-navbar nav a:not(.active):hover {
+  filter: brightness(0.95);
+}
