@@ -1,4 +1,5 @@
 import { NavLink, Link } from "react-router"
+import Sales from './reports/Sales'
 
 const Reports = () => {
 
@@ -16,30 +17,16 @@ const Reports = () => {
       <h1>Reports</h1>
       <p>Use shadcn/ui components here, i.e.</p>
 
-      <div className="report">
-        <h3>Weekly Sales and Expenditure</h3>
-        <p>Set line graph here</p>
+      <div className="report-navbar">
+        <nav>
+          <h3>Sales</h3>
+          <h3>Expenditure</h3>
+          <h3>Gross income</h3>
+          <h3>Net income</h3>
+        </nav>
       </div>
 
-      <div className="report">
-        <h3>Sales volume by product item</h3>
-        <p>Set table here</p>
-      </div>
-
-      <div className="report">
-        <h3>Weekly Losses</h3>
-        <p>Set pie chart here</p>
-      </div>
-
-      <div className="report">
-        <h3>Gross Income</h3>
-        <p>Set table here</p>
-      </div>
-
-      <div className="report">
-        <h3>Net Income</h3>
-        <p>Set table here</p>
-      </div>
+      <Sales />
     </>
   )
 }
