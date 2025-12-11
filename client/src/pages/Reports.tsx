@@ -1,7 +1,27 @@
 import { NavLink, Link } from "react-router"
+import { useState } from "react"
 import Sales from './reports/Sales'
+import Expenses from './reports/Expenses'
+import GrossIncome from './reports/GrossIncome'
+import NetIncome from './reports/NetIncome'
 
 const Reports = () => {
+  const [activeTab, setActiveTab] = useState('sales')
+
+  const renderReport = () => {
+    switch (activeTab) {
+      case 'sales':
+        return <Sales />
+      case 'expenditure':
+        return <Expenditure />
+      case 'gross-income':
+        return <GrossIncome />
+      case 'net-income':
+        return <NetIncome />
+      default:
+        return <Sales />
+    }
+  }
 
   return (
     <>
@@ -19,14 +39,34 @@ const Reports = () => {
 
       <div className="report-navbar">
         <nav>
-          <h3>Sales</h3>
-          <h3>Expenditure</h3>
-          <h3>Gross income</h3>
-          <h3>Net income</h3>
+          <h3 
+            className={activeTab === 'sales' ? 'active' : ''} 
+            onClick={() => setActiveTab('sales')}
+          >
+            Sales
+          </h3>
+          <h3 
+            className={activeTab === 'expenditure' ? 'active' : ''} 
+            onClick={() => setActiveTab('expenditure')}
+          >
+            Expenditure
+          </h3>
+          <h3 
+            className={activeTab === 'gross-income' ? 'active' : ''} 
+            onClick={() => setActiveTab('gross-income')}
+          >
+            Gross income
+          </h3>
+          <h3 
+            className={activeTab === 'net-income' ? 'active' : ''} 
+            onClick={() => setActiveTab('net-income')}
+          >
+            Net income
+          </h3>
         </nav>
       </div>
-
-      <Sales />
+      
+      {renderReport()}
     </>
   )
 }
