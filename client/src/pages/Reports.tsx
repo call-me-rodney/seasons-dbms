@@ -13,7 +13,7 @@ const Reports = () => {
       case 'sales':
         return <Sales />
       case 'expenditure':
-        return <Expenditure />
+        return <Expenses />
       case 'gross-income':
         return <GrossIncome />
       case 'net-income':
