@@ -36,6 +36,7 @@ def _insert_model_from_request(Model, data):
 	return lastid
 
 
+#THE POST ROUTES
 @api_view(['POST'])
 def create_crop(request):
 	required = ['cropName', 'plantingDate', 'expectedHarvestDate']
@@ -113,4 +114,54 @@ def create_sale(request):
 		return Response({"success": True, "inserted_id": lastid}, status=status.HTTP_201_CREATED)
 	except Exception as e:
 		return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+#THE GET ROUTES
+@api_view(['GET'])
+def get_sales(request):
+	try:
+		sales_list = list(sales.objects.all().values())
+		return Response(sales_list, status=status.HTTP_200_OK)
+	except Exception as e:
+		return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+	
+@api_view(['GET'])
+def get_crops(request):
+	try:
+		crops_list = list(crops.objects.all().values())
+		return Response(crops_list, status=status.HTTP_200_OK)
+	except Exception as e:
+		return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+	
+@api_view(['GET'])
+def get_livestock(request):
+	try:
+		livestock_list = list(livestock.objects.all().values())
+		return Response(livestock_list, status=status.HTTP_200_OK)
+	except Exception as e:
+		return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+	
+@api_view(['GET'])
+def get_suppliers(request):
+	try:
+		suppliers_list = list(supplier.objects.all().values())
+		return Response(suppliers_list, status=status.HTTP_200_OK)
+	except Exception as e:
+		return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+	
+@api_view(['GET'])
+def get_equipment(request):
+	try:
+		equipment_list = list(equipment.objects.all().values())
+		return Response(equipment_list, status=status.HTTP_200_OK)
+	except Exception as e:
+		return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+	
+@api_view(['GET'])
+def get_inventory(request):
+	try:
+		inventory_list = list(inventory.objects.all().values())
+		return Response(inventory_list, status=status.HTTP_200_OK)
+	except Exception as e:
+		return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+	
 
